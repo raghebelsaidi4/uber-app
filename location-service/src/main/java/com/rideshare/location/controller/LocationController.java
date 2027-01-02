@@ -21,7 +21,7 @@ public class LocationController {
     // driver phone calls this every 3 seconds
     @PostMapping("/drivers/update")
     public ResponseEntity<String> updateDriverLocation(
-            @RequestBody DriverLocationRequest request){
+            @RequestBody DriverLocationRequest request) {
 
         locationService.updateDriverLocation(request);
         return ResponseEntity.ok("Driver location updated successfully");
@@ -33,14 +33,14 @@ public class LocationController {
     public ResponseEntity<List<NearByDriverResponse>> getNearByDriver(
             @RequestParam double latitude,
             @RequestParam double longitude,
-            @RequestParam (defaultValue = "5.0") double radiusInKm){
+            @RequestParam(defaultValue = "5.0") double radiusInKm) {
 
-        return ResponseEntity.ok(locationService.findNearByDrivers(latitude,longitude,radiusInKm));
+        return ResponseEntity.ok(locationService.findNearByDrivers(latitude, longitude, radiusInKm));
     }
 
     // called when driver goes offline
     @DeleteMapping("/driver/{driverId}")
-    public ResponseEntity<String> removeDriver(@PathVariable String driverId){
+    public ResponseEntity<String> removeDriver(@PathVariable String driverId) {
         locationService.removeDriver(driverId);
         return ResponseEntity.ok("Driver removed successfully");
     }
